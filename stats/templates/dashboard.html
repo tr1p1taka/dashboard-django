@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f5; margin: 0; padding: 2rem; }
+        h1 { margin-bottom: 1.5rem; }
+        .cards { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .card { background: white; padding: 1.5rem; border-radius: 8px; min-width: 160px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+        .value { font-size: 2rem; font-weight: bold; }
+        .label { color: #666; }
+    </style>
+</head>
+<body>
+    <h1>Dashboard</h1>
+    <a href="{% url 'create' %}">+ Ajouter une statistique</a>
+<div class="cards">
+    {% for stat in stats %}
+        <div class="card">
+            <div class="value">{{ stat.value }}</div>
+            <div class="label">{{ stat.label }}</div>
+            <a href="{% url 'edit' stat.pk %}">Modifier</a>
+            <form method="post" action="{% url 'delete' stat.pk %}" onsubmit="return confirm('Supprimer cette statistique ?')">
+                {% csrf_token %}
+                <button type="submit">Supprimer</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>Aucune statistique pour le moment.</p>
+    {% endfor %}
+</div>
+
+    <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-top: 2rem; max-width: 600px; box-shadow: 0 1px 3px rgba(0,0,0,.1);">
+    <canvas id="statsChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    fetch("{% url 'stats_json' %}")
+        .then(response => response.json())
+        .then(data => {
+            new Chart(document.getElementById('statsChart'), {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Statistiques',
+                        data: data.values,
+                        backgroundColor: '#6366f1',
+                    }]
+                },
+            });
+        });
+</script>
+</body>
+</html>

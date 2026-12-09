@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier la statistique</title>
+</head>
+<body>
+    <h1>Modifier la statistique</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Libellé :
+            <input type="text" name="label" value="{{ stat.label }}" required>
+        </label>
+        <br><br>
+        <label>Valeur :
+            <input type="number" name="value" value="{{ stat.value }}" required>
+        </label>
+        <br><br>
+        <button type="submit">Enregistrer</button>
+    </form>
+    <p><a href="{% url 'dashboard' %}">Retour au dashboard</a></p>
+</body>
+</html>

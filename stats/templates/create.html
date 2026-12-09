@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une statistique</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f5; margin: 0; padding: 2rem; }
+    </style>
+</head>
+<body>
+    <h1>Ajouter une statistique</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer</button>
+    </form>
+    <a href="{% url 'dashboard' %}">Retour au dashboard</a>
+</body>
+</html>
